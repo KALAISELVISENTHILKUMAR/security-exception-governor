@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "controls": [
+    {"id":"image-policy","environments":["production"],"max_hours":12,"quorum":2,"required_roles":["security","reliability"]},
+    {"id":"audit-evidence","environments":["production"],"max_hours":0,"quorum":2,"required_roles":["security","reliability"]}
+  ],
+  "people": [
+    {"id":"developer-a","team":"developer","roles":["requester"],"active":true},
+    {"id":"reviewer-security","team":"security","roles":["exception-approver","security"],"active":true},
+    {"id":"reviewer-sre","team":"reliability","roles":["exception-approver","reliability"],"active":true}
+  ]
+}

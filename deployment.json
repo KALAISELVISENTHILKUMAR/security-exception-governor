@@ -1,0 +1,7 @@
+{
+ "id":"candidate-07","environment":"production","service":"storefront",
+ "observations":[
+   {"control":"audit-evidence","status":"pass","evidence_id":"run-56-audit"},
+   {"control":"image-policy","status":"fail","evidence_id":"run-56-image"}
+ ]
+}
