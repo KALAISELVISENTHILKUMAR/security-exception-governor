@@ -1,5 +1,7 @@
 # Security Exception Governor
 
+**Online verification:** [GitHub Actions](https://github.com/KALAISELVISENTHILKUMAR/security-exception-governor/actions/runs/48584822587) checks policy decisions before and exactly at expiry. Runs on trusted pushes to `main`; does not deploy or enforce policy on production systems.
+
 A security exception should narrowly waive an observed control failure, not silently disable policy. This dry-run evaluator produces a decision ledger for a selected deployment, binding any allowance to an exact environment, service, control, ticket, expiration and reviewer evidence.
 
 ```text
