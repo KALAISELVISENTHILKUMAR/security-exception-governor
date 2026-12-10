@@ -1,0 +1,26 @@
+name: Security exception policy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Run regression tests
+        run: python3 -B -m unittest discover -v
+      - name: Evaluate and summarize reviewed examples
+        shell: bash
+        run: |
+          expect() { want="$1"; shift; actual=0; "$@" || actual=$?; if [ "$actual" -ne "$want" ]; then printf 'Expected exit %s, got %s\n' "$want" "$actual" >&2; return 1; fi; }
+          python3 -B governor.py policy.json exceptions.json deployment.json --as-of 2026-06-05T11:00:00Z > "$RUNNER_TEMP/governed.json"
+          expect 1 python3 -B governor.py policy.json exceptions.json deployment.json --as-of 2026-06-05T16:00:00Z > "$RUNNER_TEMP/expired.json"
+          python3 -B demo.py
+          printf '# Security exception policy\n\n- In-window approval: passes.\n- Exact expiry boundary: blocked.\n' >> "$GITHUB_STEP_SUMMARY"
